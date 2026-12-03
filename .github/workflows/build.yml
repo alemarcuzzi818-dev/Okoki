@@ -5,7 +5,6 @@ on:
   push:
     paths:
       - "alienwatch-mod.zip"
-      - ".github/workflows/build.yml"
 
 jobs:
   build:
@@ -18,15 +17,15 @@ jobs:
         with:
           distribution: temurin
           java-version: "8"
-      - name: Install unzip
-        run: sudo apt-get update && sudo apt-get install -y unzip
+      - name: Set up Gradle 7.4.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "7.4.2"
       - name: Extract mod source
         run: unzip -q alienwatch-mod.zip -d source
       - name: Build Forge mod
         working-directory: source/alienwatch
-        run: |
-          gradle --version
-          gradle --no-daemon clean build
+        run: gradle --no-daemon clean build
       - name: Upload compiled JAR
         uses: actions/upload-artifact@v4
         with:
