@@ -22,7 +22,7 @@ public class ArcadeBlaster : MonoBehaviour
     void Update()
     {
         cooldown -= Time.deltaTime;
-        bool firing = Input.GetMouseButton(0) || TouchInputState.Fire;
+        bool firing = Application.isMobilePlatform ? TouchInputState.Fire : Input.GetMouseButton(0);
         if (firing && cooldown <= 0f)
         {
             cooldown = pulseInterval;
