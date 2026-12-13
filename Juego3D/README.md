@@ -1,34 +1,32 @@
-# Proyecto Juego 3D — supervivencia y entrenamiento
+# Nova Frontier — prototipo Unity 3D
 
-Proyecto Unity 2022.3 LTS en desarrollo por etapas.
+Proyecto Unity 2022.3 LTS en desarrollo por etapas. Contenido original de acción arcade y entrenamiento.
 
-## Etapa 2: controles y escenario mejorado
-- [x] Proyecto Unity organizado con escena de inicio.
-- [x] Escenario 3D de entrenamiento con base futurista, hangares, coberturas, cajas, árboles, colinas, iluminación y niebla.
-- [x] Personaje provisional de explorador en 3D con armadura, casco, visor y mochila.
-- [x] Cámara en tercera persona con zoom de apuntado.
-- [x] Joystick táctil para caminar y desplazarse.
-- [x] Área táctil derecha para girar la cámara.
-- [x] Botones táctiles de correr, saltar, apuntar y pulso arcade.
-- [x] Controles PC: WASD, Shift, Espacio y mouse.
-- [x] Objetivos interactivos y efecto visual de pulso.
-- [ ] Animaciones de personaje de calidad final y modelos externos.
-- [ ] Menú principal y selector de modos.
-- [ ] Controles configurables y sensibilidad guardada.
-- [ ] Audio, efectos avanzados y optimización por gama de dispositivo.
-- [ ] Mapas adicionales y modo supervivencia.
-- [ ] Multijugador real con servidor.
-- [ ] Pruebas y compilaciones verificadas para Android y PC.
+## Etapa 3: menú, motos y modos
+- [x] Menú principal con botones funcionales de Entrenamiento y Duelo 5 vs 5.
+- [x] Campo de entrenamiento 3D con objetivos y escenario futurista.
+- [x] Dos motocicletas 3D originales, una azul y otra naranja.
+- [x] Montar y bajar de la moto al acercarse: tecla E en PC o botón MOTO en pantalla.
+- [x] Conducción arcade: WASD en PC o joystick táctil en móvil.
+- [x] Modo Duelo local con el jugador, cuatro aliados controlados por IA y cinco rivales controlados por IA.
+- [x] HUD del duelo con equipos y temporizador.
+- [x] Controles táctiles: joystick, cámara, correr, saltar, mira, pulso y montar moto.
+- [ ] Combate completo con puntuación, impactos, reaparición y condiciones de victoria.
+- [ ] Multijugador online real con servidor y emparejamiento.
+- [ ] Modelos 3D finales, animaciones y sonidos profesionales.
+- [ ] Ajustes de sensibilidad y controles reubicables.
+- [ ] APK Android y build PC probados.
 
 ## Cómo probar
 1. Instalar Unity Hub y Unity 2022.3 LTS.
 2. Abrir la carpeta Juego3D.
 3. Abrir Assets/Scenes/TrainingGround.unity.
 4. Pulsar Play.
-5. En PC: WASD para moverse, Shift para correr, Espacio para saltar, mouse para mirar y clic izquierdo para activar el pulso.
-6. En Android: usar el joystick izquierdo, arrastrar en la zona derecha para girar la cámara y utilizar los botones de correr, saltar, mira y pulso.
+5. El menú aparece al iniciar. Elegir Entrenamiento o Duelo 5 vs 5.
+6. Para montar una moto, acercarse y pulsar E en PC o MOTO en móvil. Conducir con WASD o joystick; pulsar E/MOTO otra vez para bajar.
+7. En PC: WASD, Shift, Espacio, mouse y clic izquierdo. En móvil: joystick izquierdo, zona táctil derecha y botones en pantalla.
 
-La escena y sus gráficos se generan mediante primitivas 3D de Unity y materiales creados por código. Es un prototipo visual jugable, todavía no el acabado realista final. No incluye aún multijugador, Battle Royale, tienda, cuentas, mapas finales ni APK probado. Para compilar Android se necesita instalar Android Build Support en Unity y configurar la firma de la aplicación.
+## Alcance real de esta etapa
+El Duelo 5 vs 5 es una partida local de prototipo con bots sencillos; todavía no conecta a internet ni tiene combate completo, marcador, eliminaciones o victoria/derrota. Las motos tienen conducción arcade provisional, no simulación física avanzada. Los modelos están hechos con primitivas de Unity y materiales creados por código, no son assets artísticos finales.
 
-## Diseño
-Contenido original de entrenamiento arcade. Los efectos de energía son ficticios y sirven como mecánica de videojuego.
+Para compilar Android se necesita Android Build Support instalado en Unity y configurar la firma de la aplicación. No se ha generado ni probado un APK en esta etapa.
