@@ -219,6 +219,8 @@ public class GameBootstrap : MonoBehaviour
         ThirdPersonCamera follow = cameraObject.AddComponent<ThirdPersonCamera>();
         follow.target = player.transform;
         player.AddComponent<ArcadeBlaster>();
+        CharacterHealth playerHealth = player.AddComponent<CharacterHealth>();
+        playerHealth.Initialize(0);
     }
 
 
