@@ -52,9 +52,9 @@ public class SettingsMenuUI : MonoBehaviour
         slider.targetGraphic = handle.GetComponent<Image>();
         slider.onValueChanged.AddListener(v => {
             PlayerPrefs.SetFloat(key, v); PlayerPrefs.Save();
-            if (key == "NF_Sens") {
+            if (key == "NF_Sens" || key == "NF_AimSens") {
                 ThirdPersonCamera cam = FindObjectOfType<ThirdPersonCamera>();
-                if (cam) cam.sensitivity = v;
+                if (cam) { if (key == "NF_Sens") cam.sensitivity = v; else cam.aimSensitivity = v; }
             }
             if (key == "NF_ControlScale") {
                 foreach (DraggableControl c in FindObjectsOfType<DraggableControl>()) c.SetScale(v);
