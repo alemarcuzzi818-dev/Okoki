@@ -46,6 +46,8 @@ public class MobileHUD : MonoBehaviour
             new Vector2(1, 0), new Vector2(1, 0), new Vector2(-68, 55), new Vector2(82, 82));
         AddAction(canvas.transform, "BOTÓN APUNTAR", "MIRA", TouchActionButton.ActionKind.Aim,
             new Vector2(1, 0), new Vector2(1, 0), new Vector2(-190, 282), new Vector2(76, 76));
+        AddAction(canvas.transform, "BOTÓN MOTO", "MOTO", TouchActionButton.ActionKind.Ride,
+            new Vector2(1, 0), new Vector2(1, 0), new Vector2(-292, 165), new Vector2(76, 76));
 
         AddText(canvas.transform, "TRAINING HUD", "ZONA DE ENTRENAMIENTO  •  CONTROLES ACTIVOS",
             new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -20), new Vector2(750, 42), 22,
