@@ -8,7 +8,7 @@ public class MatchModeManager : MonoBehaviour
     Material blueTeam, orangeTeam;
     int blueScore, orangeScore;
     float roundTime = 180f;
-    bool started;
+    bool started;\n    bool rewardPaid;
     Canvas matchCanvas;
 
     public void StartDuel()
