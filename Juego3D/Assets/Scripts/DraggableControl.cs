@@ -20,7 +20,7 @@ public class DraggableControl : MonoBehaviour, IBeginDragHandler, IDragHandler
         float scale = PlayerPrefs.GetFloat("NF_ControlScale", 1f);
         SetScale(scale);
     }
-    public void OnBeginDrag(PointerEventData e) { if (!Editing) e.pointerDrag = null; }
+    public void OnBeginDrag(PointerEventData e) { }
     public void OnDrag(PointerEventData e)
     {
         if (!Editing || !rect) return;
