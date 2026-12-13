@@ -1,31 +1,34 @@
 # Proyecto Juego 3D — supervivencia y entrenamiento
 
-Proyecto Unity 2022.3 LTS en etapa inicial.
+Proyecto Unity 2022.3 LTS en desarrollo por etapas.
 
-## Estado real
-- [x] Estructura inicial Unity/C#.
-- [x] Escena de entrenamiento configurada como escena de inicio.
-- [x] Escenario generado al iniciar.
-- [x] Personaje provisional con movimiento WASD, salto y carrera.
-- [x] Cámara provisional en tercera persona.
-- [x] Objetivos arcade interactivos.
-- [x] HUD básico de entrenamiento.
-- [ ] Controles táctiles completos y HUD móvil.
-- [ ] Menú principal y selección de modos.
-- [ ] Modelos, animaciones, audio y arte originales.
-- [ ] Guardado de progreso y ajustes.
-- [ ] Mapas y modos adicionales.
+## Etapa 2: controles y escenario mejorado
+- [x] Proyecto Unity organizado con escena de inicio.
+- [x] Escenario 3D de entrenamiento con base futurista, hangares, coberturas, cajas, árboles, colinas, iluminación y niebla.
+- [x] Personaje provisional de explorador en 3D con armadura, casco, visor y mochila.
+- [x] Cámara en tercera persona con zoom de apuntado.
+- [x] Joystick táctil para caminar y desplazarse.
+- [x] Área táctil derecha para girar la cámara.
+- [x] Botones táctiles de correr, saltar, apuntar y pulso arcade.
+- [x] Controles PC: WASD, Shift, Espacio y mouse.
+- [x] Objetivos interactivos y efecto visual de pulso.
+- [ ] Animaciones de personaje de calidad final y modelos externos.
+- [ ] Menú principal y selector de modos.
+- [ ] Controles configurables y sensibilidad guardada.
+- [ ] Audio, efectos avanzados y optimización por gama de dispositivo.
+- [ ] Mapas adicionales y modo supervivencia.
 - [ ] Multijugador real con servidor.
-- [ ] Pruebas en dispositivos Android y PC.
+- [ ] Pruebas y compilaciones verificadas para Android y PC.
 
-## Cómo probar en PC
-1. Instalar Unity Hub y Unity 2022.3 LTS con soporte de escritorio.
-2. Abrir la carpeta Juego3D desde Unity Hub.
+## Cómo probar
+1. Instalar Unity Hub y Unity 2022.3 LTS.
+2. Abrir la carpeta Juego3D.
 3. Abrir Assets/Scenes/TrainingGround.unity.
 4. Pulsar Play.
-5. Moverse con WASD, saltar con Espacio, correr con Shift, girar la cámara con el mouse y usar clic izquierdo para activar el pulso arcade.
+5. En PC: WASD para moverse, Shift para correr, Espacio para saltar, mouse para mirar y clic izquierdo para activar el pulso.
+6. En Android: usar el joystick izquierdo, arrastrar en la zona derecha para girar la cámara y utilizar los botones de correr, saltar, mira y pulso.
 
-El prototipo usa primitivas temporales de Unity; no representa todavía el acabado gráfico final. La entrada actual está pensada para PC. Android requiere completar controles táctiles y configurar el SDK y la firma de compilación.
+La escena y sus gráficos se generan mediante primitivas 3D de Unity y materiales creados por código. Es un prototipo visual jugable, todavía no el acabado realista final. No incluye aún multijugador, Battle Royale, tienda, cuentas, mapas finales ni APK probado. Para compilar Android se necesita instalar Android Build Support en Unity y configurar la firma de la aplicación.
 
-## Arquitectura prevista
-La lógica de combate se mantiene ficticia y arcade. Los sistemas online se incorporarán como una etapa separada, con servidor autoritativo, validación de partidas y protección contra trampas.
+## Diseño
+Contenido original de entrenamiento arcade. Los efectos de energía son ficticios y sirven como mecánica de videojuego.
