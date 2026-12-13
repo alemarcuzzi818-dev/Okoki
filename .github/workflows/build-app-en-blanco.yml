@@ -1,50 +1,40 @@
-name: Compilar App en blanco
-
+name: Compilar Nova Frontier Beta APK
 on:
   push:
     paths:
       - 'AppEnBlanco/**'
       - '.github/workflows/build-app-en-blanco.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar código
         uses: actions/checkout@v4
-
       - name: Configurar Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Preparar SDK de Android
         uses: android-actions/setup-android@v3
         with:
           packages: 'platforms;android-35'
-
       - name: Instalar Build Tools
-        run: |
-          "$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager" "build-tools;35.0.0"
-
+        run: '"$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager" "build-tools;35.0.0"'
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-
-      - name: Compilar APK
+      - name: Compilar APK beta
         working-directory: AppEnBlanco
         run: gradle assembleDebug
-
-      - name: Guardar APK
+      - name: Guardar APK beta
         uses: actions/upload-artifact@v4
         with:
-          name: AppEnBlanco-APK
+          name: Nova-Frontier-Beta-Android
           path: AppEnBlanco/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
