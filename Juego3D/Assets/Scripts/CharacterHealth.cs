@@ -16,6 +16,7 @@ public class CharacterHealth : MonoBehaviour
     CharacterController characterController;
     TeamBotAI botAI;
     ArcadeBlaster blaster;
+    PlayerMotor playerMotor;
     Renderer[] renderers;
     Color[] originalColors;
     Canvas barCanvas;
@@ -34,6 +35,7 @@ public class CharacterHealth : MonoBehaviour
         characterController = GetComponent<CharacterController>();
         botAI = GetComponent<TeamBotAI>();
         blaster = GetComponent<ArcadeBlaster>();
+        playerMotor = GetComponent<PlayerMotor>();
         renderers = GetComponentsInChildren<Renderer>(true);
         originalColors = new Color[renderers.Length];
         for (int i = 0; i < renderers.Length; i++)
@@ -79,6 +81,7 @@ public class CharacterHealth : MonoBehaviour
         if (characterController) characterController.enabled = false;
         if (botAI) botAI.enabled = false;
         if (blaster) blaster.enabled = false;
+        if (playerMotor) playerMotor.enabled = false;
         SpawnArcadeBurst();
         float elapsed = 0f;
         Vector3 startScale = transform.localScale;
@@ -104,6 +107,7 @@ public class CharacterHealth : MonoBehaviour
         if (characterController) characterController.enabled = true;
         if (botAI) botAI.enabled = true;
         if (blaster) blaster.enabled = true;
+        if (playerMotor) playerMotor.enabled = true;
         IsOut = false;
         if (barCanvas) barCanvas.gameObject.SetActive(true);
         RefreshBar();
@@ -147,7 +151,7 @@ public class CharacterHealth : MonoBehaviour
     void LateUpdate()
     {
         if (barCanvas && Camera.main)
-            barCanvas.transform.rotation = Quaternion.LookRotation(barCanvas.transform.position - Camera.main.transform.position);
+            barCanvas.transform.rotation = Quaternion.LookRotation(Camera.main.transform.position - barCanvas.transform.position);
     }
 
     void RefreshBar()
