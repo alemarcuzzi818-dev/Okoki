@@ -230,7 +230,7 @@ public class GameBootstrap : MonoBehaviour
         Material chrome = MakeMaterial("Motorcycle Chrome", new Color(0.55f, 0.66f, 0.72f), 0.85f);
         Material lamp = MakeMaterial("Headlamp", new Color(0.6f, 0.95f, 1f), 0.1f, 1.5f);
 
-        BuildMotorcycle("Moto Azul", new Vector3(-3f, 0.5f, -6.5f), bikePaint, rubber, chrome, lamp, true);
+        BuildMotorcycle("Moto Azul", new Vector3(-2.3f, 0.5f, -6.5f), bikePaint, rubber, chrome, lamp, true);
         BuildMotorcycle("Moto Naranja", new Vector3(4f, 0.5f, -6.5f), bikePaint2, rubber, chrome, lamp, false);
     }
 
