@@ -13,7 +13,7 @@ public class TeamBotAI : MonoBehaviour
     public void Initialize(int teamId, Transform playerTarget, Material material)
     {
         team = teamId;
-        target = playerTarget;
+        target = team == 1 ? playerTarget : null;
         teamMaterial = material;
         bodyRenderer = GetComponentInChildren<Renderer>();
         if (bodyRenderer && teamMaterial) bodyRenderer.material = teamMaterial;
