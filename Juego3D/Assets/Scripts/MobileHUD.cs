@@ -28,7 +28,8 @@ public class MobileHUD : MonoBehaviour
         baseImage.sprite = GetCircle();
         baseImage.color = new Color(0.12f, 0.2f, 0.26f, 0.7f);
         baseImage.raycastTarget = true;
-        var stick = joystick.gameObject.AddComponent<VirtualJoystick>();\n        joystick.gameObject.AddComponent<DraggableControl>();
+        var stick = joystick.gameObject.AddComponent<VirtualJoystick>();
+        joystick.gameObject.AddComponent<DraggableControl>();
 
         RectTransform knob = MakeRect("JoystickKnob", joystick);
         Place(knob, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(66, 66));
@@ -49,7 +50,8 @@ public class MobileHUD : MonoBehaviour
         AddAction(canvas.transform, "BOTÓN MOTO", "MOTO", TouchActionButton.ActionKind.Ride,
             new Vector2(1, 0), new Vector2(1, 0), new Vector2(-292, 165), new Vector2(76, 76));
 
-        AddAction(canvas.transform, "BOTÓN AJUSTES", "⚙", TouchActionButton.ActionKind.Aim, new Vector2(0, 1), new Vector2(0, 1), new Vector2(62, -62), new Vector2(66, 66));\n        AddText(canvas.transform, "TRAINING HUD", "ZONA DE ENTRENAMIENTO  •  CONTROLES ACTIVOS",
+        AddAction(canvas.transform, "BOTÓN AJUSTES", "⚙", TouchActionButton.ActionKind.Aim, new Vector2(0, 1), new Vector2(0, 1), new Vector2(62, -62), new Vector2(66, 66));
+        AddText(canvas.transform, "TRAINING HUD", "ZONA DE ENTRENAMIENTO  •  CONTROLES ACTIVOS",
             new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -20), new Vector2(750, 42), 22,
             TextAnchor.MiddleCenter, Color.white);
         AddText(canvas.transform, "CONTROL HINT",
@@ -75,7 +77,9 @@ public class MobileHUD : MonoBehaviour
         image.color = new Color(0.05f, 0.22f, 0.3f, 0.78f);
         image.raycastTarget = true;
         var button = rect.gameObject.AddComponent<TouchActionButton>();
-        button.action = action;\n        rect.gameObject.AddComponent<DraggableControl>();\n        if (objectName == "BOTÓN AJUSTES") { button.enabled = false; Button uiButton = rect.gameObject.AddComponent<Button>(); uiButton.onClick.AddListener(() => { if (SettingsMenuUI.Active) SettingsMenuUI.Active.Toggle(); }); }
+        button.action = action;
+        rect.gameObject.AddComponent<DraggableControl>();
+        if (objectName == "BOTÓN AJUSTES") { button.enabled = false; Button uiButton = rect.gameObject.AddComponent<Button>(); uiButton.onClick.AddListener(() => { if (SettingsMenuUI.Active) SettingsMenuUI.Active.Toggle(); }); }
 
         RectTransform labelRect = MakeRect("Label", rect);
         Stretch(labelRect, Vector2.zero, Vector2.one);
