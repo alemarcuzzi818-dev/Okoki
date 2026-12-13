@@ -4,6 +4,10 @@ using UnityEngine.UI;
 public class GameBootstrap : MonoBehaviour
 {
     Material groundMat, concreteMat, darkMat, metalMat, glassMat, accentMat, treeMat, leafMat, targetMat;
+    Transform playerTransform;
+    GameObject hudCanvasObject;
+    MainMenuUI mainMenu;
+    MatchModeManager matchManager;
 
     void Start()
     {
@@ -12,6 +16,7 @@ public class GameBootstrap : MonoBehaviour
         CreateMaterials();
         BuildWorld();
         BuildPlayer();
+        BuildMotorcycles();
         BuildTargets();
         BuildUI();
     }
@@ -160,6 +165,7 @@ public class GameBootstrap : MonoBehaviour
     void BuildPlayer()
     {
         GameObject player = new GameObject("Player");
+        playerTransform = player.transform;
         player.transform.position = new Vector3(0, 1.05f, -7f);
         CharacterController controller = player.AddComponent<CharacterController>();
         controller.height = 2f;
@@ -215,6 +221,56 @@ public class GameBootstrap : MonoBehaviour
         player.AddComponent<ArcadeBlaster>();
     }
 
+
+    void BuildMotorcycles()
+    {
+        Material bikePaint = MakeMaterial("Motorcycle Racing Blue", new Color(0.035f, 0.32f, 0.85f), 0.65f);
+        Material bikePaint2 = MakeMaterial("Motorcycle Racing Orange", new Color(0.95f, 0.22f, 0.045f), 0.6f);
+        Material rubber = MakeMaterial("Tire Rubber", new Color(0.025f, 0.03f, 0.04f));
+        Material chrome = MakeMaterial("Motorcycle Chrome", new Color(0.55f, 0.66f, 0.72f), 0.85f);
+        Material lamp = MakeMaterial("Headlamp", new Color(0.6f, 0.95f, 1f), 0.1f, 1.5f);
+
+        BuildMotorcycle("Moto Azul", new Vector3(-3f, 0.5f, -6.5f), bikePaint, rubber, chrome, lamp, true);
+        BuildMotorcycle("Moto Naranja", new Vector3(4f, 0.5f, -6.5f), bikePaint2, rubber, chrome, lamp, false);
+    }
+
+    void BuildMotorcycle(string bikeName, Vector3 position, Material paint, Material rubber,
+        Material chrome, Material lamp, bool playerCanRide)
+    {
+        GameObject bike = new GameObject(bikeName);
+        bike.transform.position = position;
+        Part(PrimitiveType.Cube, "Motorcycle Frame", bike.transform, new Vector3(0, 0.18f, 0),
+            new Vector3(0.42f, 0.32f, 1.65f), chrome, false);
+        Part(PrimitiveType.Cube, "Fuel Tank", bike.transform, new Vector3(0, 0.48f, 0.08f),
+            new Vector3(0.72f, 0.48f, 0.78f), paint, false, new Vector3(-8, 0, 0));
+        Part(PrimitiveType.Cube, "Seat", bike.transform, new Vector3(0, 0.66f, -0.52f),
+            new Vector3(0.55f, 0.18f, 0.72f), darkMat, false);
+        Part(PrimitiveType.Cube, "Front Fairing", bike.transform, new Vector3(0, 0.63f, 0.68f),
+            new Vector3(0.7f, 0.56f, 0.35f), paint, false, new Vector3(-12, 0, 0));
+        Part(PrimitiveType.Sphere, "Headlight", bike.transform, new Vector3(0, 0.67f, 0.88f),
+            new Vector3(0.28f, 0.22f, 0.1f), lamp, false);
+        Part(PrimitiveType.Cylinder, "Front Wheel", bike.transform, new Vector3(0, -0.08f, 0.82f),
+            new Vector3(0.52f, 0.16f, 0.52f), rubber, false, new Vector3(90, 0, 0));
+        Part(PrimitiveType.Cylinder, "Rear Wheel", bike.transform, new Vector3(0, -0.08f, -0.78f),
+            new Vector3(0.52f, 0.16f, 0.52f), rubber, false, new Vector3(90, 0, 0));
+        Part(PrimitiveType.Cube, "Handlebar", bike.transform, new Vector3(0, 0.98f, 0.56f),
+            new Vector3(1.05f, 0.08f, 0.12f), chrome, false);
+        Part(PrimitiveType.Cube, "Exhaust", bike.transform, new Vector3(0.31f, 0.12f, -0.5f),
+            new Vector3(0.16f, 0.16f, 0.85f), chrome, false, new Vector3(0, 0, 8));
+
+        if (playerCanRide)
+        {
+            MotorcycleController controller = bike.AddComponent<MotorcycleController>();
+            controller.rider = playerTransform;
+        }
+        else
+        {
+            // The second bike is also rideable; the same rider can mount whichever is closest.
+            MotorcycleController controller = bike.AddComponent<MotorcycleController>();
+            controller.rider = playerTransform;
+        }
+    }
+
     void BuildTargets()
     {
         for (int i = 0; i < 7; i++)
@@ -233,15 +289,47 @@ public class GameBootstrap : MonoBehaviour
 
     void BuildUI()
     {
-        GameObject canvasObject = new GameObject("GameHUD");
-        Canvas canvas = canvasObject.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 10;
-        CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920, 1080);
-        scaler.matchWidthOrHeight = 0.5f;
-        canvasObject.AddComponent<GraphicRaycaster>();
-        canvasObject.AddComponent<MobileHUD>().Build(canvas);
+        hudCanvasObject = new GameObject("GameHUD");
+        Canvas hudCanvas = hudCanvasObject.AddComponent<Canvas>();
+        hudCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        hudCanvas.sortingOrder = 10;
+        CanvasScaler hudScaler = hudCanvasObject.AddComponent<CanvasScaler>();
+        hudScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        hudScaler.referenceResolution = new Vector2(1920, 1080);
+        hudScaler.matchWidthOrHeight = 0.5f;
+        hudCanvasObject.AddComponent<GraphicRaycaster>();
+        hudCanvasObject.AddComponent<MobileHUD>().Build(hudCanvas);
+        hudCanvasObject.SetActive(false);
+
+        GameObject menuCanvasObject = new GameObject("MainMenuCanvas");
+        Canvas menuCanvas = menuCanvasObject.AddComponent<Canvas>();
+        menuCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        menuCanvas.sortingOrder = 20;
+        CanvasScaler menuScaler = menuCanvasObject.AddComponent<CanvasScaler>();
+        menuScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        menuScaler.referenceResolution = new Vector2(1920, 1080);
+        menuCanvasObject.AddComponent<GraphicRaycaster>();
+        mainMenu = menuCanvasObject.AddComponent<MainMenuUI>();
+        mainMenu.Build(menuCanvas, this);
+        matchManager = gameObject.AddComponent<MatchModeManager>();
+        matchManager.player = playerTransform;
+    }
+
+    public void StartTraining()
+    {
+        if (mainMenu) mainMenu.Close();
+        if (hudCanvasObject) hudCanvasObject.SetActive(true);
+        if (playerTransform)
+        {
+            playerTransform.position = new Vector3(0, 1.05f, -7f);
+            playerTransform.rotation = Quaternion.identity;
+        }
+    }
+
+    public void StartDuel()
+    {
+        if (mainMenu) mainMenu.Close();
+        if (hudCanvasObject) hudCanvasObject.SetActive(true);
+        if (matchManager) matchManager.StartDuel();
     }
 }
