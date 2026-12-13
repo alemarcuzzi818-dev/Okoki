@@ -8,9 +8,15 @@ public class MatchModeManager : MonoBehaviour
     Material blueTeam, orangeTeam;
     int blueScore, orangeScore;
     float roundTime = 180f;
+    bool started;
+    Canvas matchCanvas;
 
     public void StartDuel()
     {
+        if (started) return;
+        started = true;
+        roundTime = 180f;
+        CreateMatchHud();
         blueTeam = new Material(Shader.Find("Standard"));
         blueTeam.color = new Color(0.1f, 0.65f, 1f);
         orangeTeam = new Material(Shader.Find("Standard"));
@@ -30,6 +36,30 @@ public class MatchModeManager : MonoBehaviour
         if (statusText) statusText.text = "DUELO 5 VS 5  |  AZUL 0  -  0 NARANJA";
     }
 
+    void CreateMatchHud()
+    {
+        GameObject canvasObject = new GameObject("DuelMatchHUD");
+        matchCanvas = canvasObject.AddComponent<Canvas>();
+        matchCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        matchCanvas.sortingOrder = 16;
+        canvasObject.AddComponent<CanvasScaler>().uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        canvasObject.AddComponent<GraphicRaycaster>();
+        GameObject labelObject = new GameObject("MatchStatus", typeof(RectTransform), typeof(Text));
+        labelObject.transform.SetParent(canvasObject.transform, false);
+        RectTransform rect = labelObject.GetComponent<RectTransform>();
+        rect.anchorMin = new Vector2(0.5f, 1f);
+        rect.anchorMax = new Vector2(0.5f, 1f);
+        rect.pivot = new Vector2(0.5f, 1f);
+        rect.anchoredPosition = new Vector2(0, -16);
+        rect.sizeDelta = new Vector2(800, 52);
+        statusText = labelObject.GetComponent<Text>();
+        statusText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        statusText.fontSize = 24;
+        statusText.fontStyle = FontStyle.Bold;
+        statusText.alignment = TextAnchor.MiddleCenter;
+        statusText.color = Color.white;
+    }
+
     void SpawnBot(string botName, int team, Vector3 position, Material material)
     {
         GameObject bot = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -44,6 +74,6 @@ public class MatchModeManager : MonoBehaviour
         if (roundTime <= 0f) return;
         roundTime -= Time.deltaTime;
         if (statusText && roundTime > 0f)
-            statusText.text = "DUELO 5 VS 5  |  " + Mathf.CeilToInt(roundTime) + " s";
+            statusText.text = "DUELO 5 VS 5  |  AZUL 5  -  NARANJA 5  |  " + Mathf.CeilToInt(roundTime) + " s";
     }
 }
