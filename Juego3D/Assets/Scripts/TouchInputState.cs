@@ -8,6 +8,7 @@ public static class TouchInputState
     public static bool Fire;
     public static bool JumpRequested;
     public static bool AimEnabled;
+    public static bool RideRequested;
 
     public static bool ConsumeJump()
     {
