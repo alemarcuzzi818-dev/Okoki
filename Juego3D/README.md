@@ -4,7 +4,8 @@ Proyecto Unity 2022.3 LTS en etapa inicial.
 
 ## Estado real
 - [x] Estructura inicial Unity/C#.
-- [x] Escenario de entrenamiento generado al iniciar.
+- [x] Escena de entrenamiento configurada como escena de inicio.
+- [x] Escenario generado al iniciar.
 - [x] Personaje provisional con movimiento WASD, salto y carrera.
 - [x] Cámara provisional en tercera persona.
 - [x] Objetivos arcade interactivos.
@@ -17,14 +18,14 @@ Proyecto Unity 2022.3 LTS en etapa inicial.
 - [ ] Multijugador real con servidor.
 - [ ] Pruebas en dispositivos Android y PC.
 
-## Cómo probar
-1. Abrir esta carpeta desde Unity Hub con Unity 2022.3 LTS.
-2. Crear una escena vacía.
-3. Añadir un GameObject vacío llamado Bootstrap.
-4. Adjuntar el script Assets/Scripts/GameBootstrap.cs.
-5. Pulsar Play.
+## Cómo probar en PC
+1. Instalar Unity Hub y Unity 2022.3 LTS con soporte de escritorio.
+2. Abrir la carpeta Juego3D desde Unity Hub.
+3. Abrir Assets/Scenes/TrainingGround.unity.
+4. Pulsar Play.
+5. Moverse con WASD, saltar con Espacio, correr con Shift, girar la cámara con el mouse y usar clic izquierdo para activar el pulso arcade.
 
-El prototipo usa primitivas temporales de Unity; no representa todavía el acabado gráfico final. La entrada inicial está pensada para PC. Android requiere completar controles táctiles y configurar el SDK/keystore de compilación.
+El prototipo usa primitivas temporales de Unity; no representa todavía el acabado gráfico final. La entrada actual está pensada para PC. Android requiere completar controles táctiles y configurar el SDK y la firma de compilación.
 
 ## Arquitectura prevista
 La lógica de combate se mantiene ficticia y arcade. Los sistemas online se incorporarán como una etapa separada, con servidor autoritativo, validación de partidas y protección contra trampas.
