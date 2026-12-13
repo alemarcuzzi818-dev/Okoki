@@ -27,7 +27,8 @@ public class PlayerMotor : MonoBehaviour
         bool running = Input.GetKey(KeyCode.LeftShift) || TouchInputState.Sprint;
         float speed = running ? runSpeed : walkSpeed;
 
-        bool jumpPressed = Input.GetButtonDown("Jump") || TouchInputState.ConsumeJump();
+        bool touchJump = TouchInputState.ConsumeJump();
+        bool jumpPressed = Input.GetButtonDown("Jump") || touchJump;
         if (controller.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;
         if (controller.isGrounded && jumpPressed)
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
