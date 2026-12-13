@@ -14,10 +14,10 @@ Proyecto Unity 2022.3 LTS en desarrollo por etapas. Contenido original de acció
 - [ ] Combate completo con puntuación, impactos, reaparición y condiciones de victoria.
 - [ ] Multijugador online real con servidor y emparejamiento.
 - [ ] Modelos 3D finales, animaciones y sonidos profesionales.
-- [ ] Ajustes de sensibilidad y controles reubicables.
+- [x] Menú de ajustes con sensibilidad general y al apuntar, guardadas localmente.\n- [x] Edición de controles táctiles: mover joystick y botones, cambiar tamaño y restablecer posiciones.\n- [x] Monedero local: oro por completar un duelo; diamantes visibles y tienda de demostración sin pagos reales.
 - [ ] APK Android y build PC probados.
 
-## Cómo probar
+## Etapa 4: ajustes y economía de prueba\n- Menú ⚙ de ajustes en la pantalla principal y botón de ajustes durante la partida.\n- Sensibilidad general, sensibilidad al apuntar y tamaño de controles con guardado local.\n- Activa EDITAR CONTROLES y arrastra los botones del HUD; puedes restablecer sus posiciones.\n- El duelo completado entrega 100 monedas de oro. Los diamantes son una moneda premium de demostración; la tienda no procesa compras.\n\n## Cómo probar
 1. Instalar Unity Hub y Unity 2022.3 LTS.
 2. Abrir la carpeta Juego3D.
 3. Abrir Assets/Scenes/TrainingGround.unity.
