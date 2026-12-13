@@ -3,17 +3,29 @@ using UnityEngine;
 public class ArcadeBlaster : MonoBehaviour
 {
     public float pulseRange = 35f;
+    public float pulseInterval = 0.25f;
+
     Camera viewCamera;
     float cooldown;
+    static Material pulseMaterial;
 
-    void Start() { viewCamera = Camera.main; }
+    void Start()
+    {
+        viewCamera = Camera.main;
+        if (!pulseMaterial)
+        {
+            Shader shader = Shader.Find("Sprites/Default");
+            if (shader) pulseMaterial = new Material(shader);
+        }
+    }
 
     void Update()
     {
         cooldown -= Time.deltaTime;
-        if (Input.GetMouseButtonDown(0) && cooldown <= 0f)
+        bool firing = Input.GetMouseButton(0) || TouchInputState.Fire;
+        if (firing && cooldown <= 0f)
         {
-            cooldown = 0.25f;
+            cooldown = pulseInterval;
             FirePulse();
         }
     }
@@ -21,10 +33,33 @@ public class ArcadeBlaster : MonoBehaviour
     void FirePulse()
     {
         if (!viewCamera) viewCamera = Camera.main;
-        if (Physics.Raycast(viewCamera.transform.position, viewCamera.transform.forward, out RaycastHit hit, pulseRange))
+        if (!viewCamera) return;
+
+        Vector3 origin = viewCamera.transform.position;
+        Vector3 end = origin + viewCamera.transform.forward * pulseRange;
+        if (Physics.Raycast(origin, viewCamera.transform.forward, out RaycastHit hit, pulseRange))
         {
-            var target = hit.collider.GetComponent<TargetDummy>();
+            end = hit.point;
+            TargetDummy target = hit.collider.GetComponent<TargetDummy>();
             if (target) target.RegisterHit();
         }
+        ShowPulse(origin, end);
+    }
+
+    void ShowPulse(Vector3 start, Vector3 end)
+    {
+        if (!pulseMaterial) return;
+        GameObject effect = new GameObject("EnergyPulseEffect");
+        LineRenderer line = effect.AddComponent<LineRenderer>();
+        line.positionCount = 2;
+        line.useWorldSpace = true;
+        line.SetPosition(0, start);
+        line.SetPosition(1, end);
+        line.startWidth = 0.045f;
+        line.endWidth = 0.012f;
+        line.material = pulseMaterial;
+        line.startColor = new Color(0.25f, 0.95f, 1f, 1f);
+        line.endColor = new Color(0.25f, 0.95f, 1f, 0.15f);
+        Destroy(effect, 0.075f);
     }
 }
