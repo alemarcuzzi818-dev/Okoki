@@ -3,7 +3,7 @@ using UnityEngine.EventSystems;
 
 public class TouchActionButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
 {
-    public enum ActionKind { Sprint, Jump, Fire, Aim }
+    public enum ActionKind { Sprint, Jump, Fire, Aim, Ride }
     public ActionKind action;
     bool held;
 
@@ -41,6 +41,9 @@ public class TouchActionButton : MonoBehaviour, IPointerDownHandler, IPointerUpH
                 break;
             case ActionKind.Aim:
                 if (pressed) TouchInputState.AimEnabled = !TouchInputState.AimEnabled;
+                break;
+            case ActionKind.Ride:
+                if (pressed) TouchInputState.RideRequested = true;
                 break;
         }
     }
