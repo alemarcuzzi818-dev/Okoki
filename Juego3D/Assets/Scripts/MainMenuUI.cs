@@ -5,7 +5,7 @@ using UnityEngine.Events;
 public class MainMenuUI : MonoBehaviour
 {
     GameBootstrap game;
-    GameObject panel;
+    GameObject panel;\n    SettingsMenuUI settings;
     Font font;
 
     public void Build(Canvas canvas, GameBootstrap bootstrap)
@@ -20,10 +20,10 @@ public class MainMenuUI : MonoBehaviour
         panel.GetComponent<Image>().color = new Color(0.025f, 0.06f, 0.1f, 0.94f);
 
         AddText(panel.transform, "NOVA FRONTIER", 42, new Vector2(0.5f, 0.82f), new Vector2(680, 70), new Color(0.25f, 0.9f, 1f));
-        AddText(panel.transform, "ENTRENAMIENTO Y COMBATE POR EQUIPOS", 18, new Vector2(0.5f, 0.74f), new Vector2(700, 42), Color.white);
+        AddText(panel.transform, "ENTRENAMIENTO Y COMBATE POR EQUIPOS", 18, new Vector2(0.5f, 0.74f), new Vector2(700, 42), Color.white);\n        AddText(panel.transform, "◆ " + PlayerWallet.Diamonds + " DIAMANTES     🪙 " + PlayerWallet.Gold + " ORO", 20, new Vector2(0.5f, 0.94f), new Vector2(760, 42), new Color(1f, 0.82f, 0.28f));
         AddButton(panel.transform, "ENTRENAMIENTO", "Practica movimientos y objetivos", new Vector2(0.5f, 0.56f), () => game.StartTraining());
         AddButton(panel.transform, "DUELO 5 VS 5", "Partida local con equipos y bots", new Vector2(0.5f, 0.37f), () => game.StartDuel());
-        AddText(panel.transform, "DOS MOTOS DISPONIBLES EN EL CAMPO · ACÉRCATE Y PULSA E / MOTO", 15,
+        AddButton(panel.transform, "⚙ AJUSTES", "Sensibilidad y controles personalizables", new Vector2(0.5f, 0.20f), () => settings.Toggle());\n        AddButton(panel.transform, "TIENDA DE DIAMANTES", "Vista previa: compras aún no habilitadas", new Vector2(0.5f, 0.08f), () => ShowStoreInfo());\n        settings = gameObject.AddComponent<SettingsMenuUI>();\n        settings.Build(canvas.transform);\n        AddText(panel.transform, "DOS MOTOS DISPONIBLES EN EL CAMPO · ACÉRCATE Y PULSA E / MOTO", 15,
             new Vector2(0.5f, 0.16f), new Vector2(900, 36), new Color(0.7f, 0.85f, 0.9f));
     }
 
@@ -62,5 +62,5 @@ public class MainMenuUI : MonoBehaviour
         text.color = Color.white; text.raycastTarget = false;
     }
 
-    public void Close() { if (panel) panel.SetActive(false); }
+    void ShowStoreInfo() { Debug.Log("La tienda de diamantes se habilitará cuando exista un sistema de pagos seguro."); }\n    public void Close() { if (panel) panel.SetActive(false); }
 }
