@@ -73,6 +73,13 @@ public class MatchModeManager : MonoBehaviour
     {
         if (roundTime <= 0f) return;
         roundTime -= Time.deltaTime;
+        if (roundTime <= 0f && !rewardPaid)
+        {
+            rewardPaid = true;
+            PlayerWallet.AddGold(100);
+            if (statusText) statusText.text = "PARTIDA COMPLETADA · +100 ORO";
+            return;
+        }
         if (statusText && roundTime > 0f)
             statusText.text = "DUELO 5 VS 5  |  5 ALIADOS  VS  5 RIVALES IA  |  " + Mathf.CeilToInt(roundTime) + " s";
     }
