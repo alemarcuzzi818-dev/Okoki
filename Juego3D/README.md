@@ -38,3 +38,11 @@ Proyecto Unity 2022.3 LTS en desarrollo por etapas. Contenido original de acció
 El Duelo 5 vs 5 es una partida local de prototipo con bots sencillos; todavía no conecta a internet ni tiene combate completo, marcador, eliminaciones o victoria/derrota. Las motos tienen conducción arcade provisional, no simulación física avanzada. Los modelos están hechos con primitivas de Unity y materiales creados por código, no son assets artísticos finales.
 
 Para compilar Android se necesita Android Build Support instalado en Unity y configurar la firma de la aplicación. No se ha generado ni probado un APK en esta etapa.
+
+
+## Etapa 5: vida y efectos arcade
+- Cada personaje tiene 200 puntos de vida y una barra amarilla sobre la cabeza.
+- Cada impacto de pulso resta 25 puntos; los equipos aliados no se hacen daño entre sí.
+- Al llegar a cero, el personaje hace una animación arcade de baja, desaparece brevemente y reaparece con 200 de vida.
+- Los bots rivales pueden acertar pulsos al jugador y a los aliados; el jugador puede acertar a los rivales.
+- Efectos visuales de energía sin violencia gráfica.
