@@ -26,6 +26,8 @@ public class MatchModeManager : MonoBehaviour
         {
             player.position = new Vector3(-12, 1, -12);
             player.rotation = Quaternion.Euler(0, 45, 0);
+            CharacterHealth playerHealth = player.GetComponent<CharacterHealth>();
+            if (playerHealth) playerHealth.SetSpawnPoint(player.position, player.rotation);
         }
 
         for (int i = 0; i < 4; i++)
