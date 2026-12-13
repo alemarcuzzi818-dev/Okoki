@@ -74,6 +74,6 @@ public class MatchModeManager : MonoBehaviour
         if (roundTime <= 0f) return;
         roundTime -= Time.deltaTime;
         if (statusText && roundTime > 0f)
-            statusText.text = "DUELO 5 VS 5  |  AZUL 5  -  NARANJA 5  |  " + Mathf.CeilToInt(roundTime) + " s";
+            statusText.text = "DUELO 5 VS 5  |  5 ALIADOS  VS  5 RIVALES IA  |  " + Mathf.CeilToInt(roundTime) + " s";
     }
 }
